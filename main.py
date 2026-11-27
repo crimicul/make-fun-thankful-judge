@@ -26,6 +26,10 @@ TEXT = (
 
 
 def main() -> None:
+    # Gate first, so a bad text can never be submitted as a valid entry:
+    # the bounty requires 1 to 1,000 Unicode characters, not only whitespace.
+    if not 1 <= len(TEXT) <= 1000 or not TEXT.strip():
+        raise ValueError("entry text must be 1-1000 non-whitespace characters")
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "output"))
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "entry.txt").write_text(TEXT, encoding="utf-8")
